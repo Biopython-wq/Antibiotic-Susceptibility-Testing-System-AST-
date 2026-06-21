@@ -1,0 +1,68 @@
+# Antibiotic susceptibility testing system
+organism_group = {
+    "E.coli": "Enterobacterales_bp",
+    "Kleb": "Enterobacterales_bp",
+    "Proteus": "Enterobacterales_bp",
+    "Citrobacter": "Enterobacterales_bp",
+    "Serratia": "Enterobacterales_bp",
+    "Salmonella species": "Salmonella species"
+}
+breakpoints={
+    "Salomonella species":{
+        "Ampicillin":{"S":17,"R":13},
+            "Azithromycin":{"S":13,"R":12},
+            "Ceftrixone":{"S":23,"R":19},
+            "Chloramphenicol":{"S":18,"R":12},
+             "Ciprofloxacin":{"S":26,"R":21},
+             "Levofloxacin":{"S":21,"R":16},
+             "Co-trimoxazole":{"S":16,"R":10},
+             "Meropenem":{"S":23,"R":19}
+},
+    "Enterobacterales_bp":{
+        "Ampicillin":{"S":17,"R":13},
+        "Co-amoxiclav":{"S":18,"R":13},
+        "Piperacillin":{"S":25,"R":20},
+        "Cefotaxmine":{"S":23,"R":19},
+        "Ceftrixone":{"S":23,"R":19},
+        "Ceftazidime":{"S":21,"R":17},
+        "Cefuroxime":{"S":23,"R":14},
+        "Cefepime":{"S":25,"R":18},
+        "Gentamycin":{"S":18,"R":14},
+        "Tobramycin":{"S":17,"R":12},
+        "Amikacin":{"S":20,"R":16},
+        "Ciprofloxacin":{"S":26,"R":21},
+        "Levofloxacin":{"S":21,"R":16},
+        "Moxifloxacin":{"S":18,"R":19},
+        "Imipenem":{"S":23,"R":19},
+        "Co-trimoxazole":{"S":16,"R":10},
+        "Fosfomycin":{"S":24,"R":24},
+        "Colistin":{"S":None,"R":4},
+        "Cefoperazone":{"S":18,"R":19},
+        "Meropenem":{"S":23,"R":19}
+
+                }
+    }
+def antibiotic (organism,drug,zone):
+    if organism not in organism_group:
+        return "organism not found"
+    group=organism_group[organism]
+    bp=breakpoints[group]
+    if drug not in bp:
+        return "drug not found"
+    s = bp[drug]["S"]
+    r=bp[drug]["R"]
+
+   # check for sensitivity and resistance
+    if s is None:
+        print("no value found")
+    if zone>=s:
+        return"sensitive"
+    elif zone<=r:
+        return"resistance"
+    else:
+        return "intermediate"
+organism= input("Enter organism name:")
+drug=input("Enter drug name:")
+zone =int(input("Enter zone:"))
+print(antibiotic(organism,drug,zone))
+
